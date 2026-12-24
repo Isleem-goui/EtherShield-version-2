@@ -1,0 +1,16 @@
+# Fichiers produits par Foundry
+/cache/
+/out/
+/broadcast/
+lcov.info
+
+# Fichiers produits par Slither et Python
+/slither*.json
+!/slither.config.json
+__pycache__/
+
+# Ne jamais publier de clé ou de configuration locale
+.env
+.env.*
+!.env.example
+.DS_Store
