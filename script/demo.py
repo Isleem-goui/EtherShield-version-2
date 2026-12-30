@@ -1,7 +1,7 @@
 """Démonstration en direct : chaque attaque contre le contrat vulnérable, puis contre le contrat corrigé.
 
     python script/demo.py                     tous les scénarios
-    python script/demo.py reentrancy dos      seulement ceux-là
+    python script/demo.py txorigin dos      seulement ceux-là
     python script/demo.py --pause             attend la touche Entrée avant chaque étape
 
 Tout se passe sur une blockchain Anvil locale (127.0.0.1, chaîne 31337). Si aucune n'est ouverte,
@@ -198,30 +198,6 @@ class Lab:
 # --------------------------------------------------------------------
 
 
-def reentrancy_attack(lab):
-    lab.send("victime", "VulnerableVault", "deposit()", value="5ether")
-    lab.send("attaquant", "ReentrancyAttacker", "attack()", value="1ether")
-    lab.expect_balance("VulnerableVault", 0)
-    lab.expect_balance("ReentrancyAttacker", 6)
-
-
-def reentrancy_fixed(lab):
-    lab.send("victime", "SecureVault", "deposit()", value="5ether")
-    lab.send("attaquant", "SecureReentrancyAttacker", "attack()", value="1ether")
-    lab.expect_balance("SecureVault", 5)
-    lab.expect_balance("SecureReentrancyAttacker", 1)
-
-
-def access_attack(lab):
-    lab.send("attaquant", "VulnerableAccessControl", "setTreasury(address)", "attaquant")
-    lab.expect_account("VulnerableAccessControl", "treasury()(address)", "attaquant")
-
-
-def access_fixed(lab):
-    reason = "AccessControlUnauthorizedAccount(address,bytes32)"
-    lab.refused(reason, "attaquant", "SecureAccessControl", "setTreasury(address)", "attaquant")
-
-
 def tx_origin_attack(lab):
     lab.expect_balance("VulnerableTxOrigin", 5)
     lab.say("Le propriétaire est piégé : il appelle le contrat de l'attaquant.")
@@ -336,8 +312,6 @@ def multisig_fixed(lab):
 
 
 SCENARIOS = {
-    "reentrancy": ("Reentrancy", reentrancy_attack, reentrancy_fixed),
-    "acces": ("Contrôle d'accès", access_attack, access_fixed),
     "txorigin": ("Usage de tx.origin", tx_origin_attack, tx_origin_fixed),
     "signature": ("Rejeu de signature", signature_attack, signature_fixed),
     "frontrunning": ("Front-running", front_running_attack, front_running_fixed),
