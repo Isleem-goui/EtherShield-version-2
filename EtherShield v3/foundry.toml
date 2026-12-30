@@ -3,7 +3,7 @@ src = "src"
 test = "test"
 script = "script"
 out = "out"
-libs = ["../lib"]
+libs = ["lib"]
 
 # Compilateur fixe : tout le monde obtient le meme bytecode et les memes resultats.
 # OpenZeppelin 5.7 demande au moins Solidity 0.8.24.
