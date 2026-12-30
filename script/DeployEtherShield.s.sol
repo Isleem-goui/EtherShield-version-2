@@ -3,6 +3,12 @@ pragma solidity 0.8.28;
 
 import {console} from "forge-std/Script.sol";
 import {LocalLab} from "./LocalLab.s.sol";
+import {VulnerableVault} from "../src/VulnerableVault.sol";
+import {SecureVault} from "../src/SecureVault.sol";
+import {ReentrancyAttacker} from "../src/ReentrancyAttacker.sol";
+import {SecureReentrancyAttacker} from "../src/SecureReentrancyAttacker.sol";
+import {VulnerableAccessControl} from "../src/VulnerableAccessControl.sol";
+import {SecureAccessControl} from "../src/SecureAccessControl.sol";
 import {VulnerableTxOrigin} from "../src/VulnerableTxOrigin.sol";
 import {SecureTxOrigin} from "../src/SecureTxOrigin.sol";
 import {TxOriginAttacker} from "../src/TxOriginAttacker.sol";
@@ -28,6 +34,12 @@ contract DeployEtherShield is LocalLab {
     /// ETH fictif placé dans chaque contrat qui sert de cible.
     uint256 private constant FUNDING = 5 ether;
 
+    VulnerableVault public vulnerableVault;
+    SecureVault public secureVault;
+    ReentrancyAttacker public reentrancyAttacker;
+    SecureReentrancyAttacker public secureReentrancyAttacker;
+    VulnerableAccessControl public vulnerableAccessControl;
+    SecureAccessControl public secureAccessControl;
     VulnerableTxOrigin public vulnerableTxOrigin;
     SecureTxOrigin public secureTxOrigin;
     TxOriginAttacker public txOriginAttacker;
@@ -65,6 +77,10 @@ contract DeployEtherShield is LocalLab {
     }
 
     function _deployTargets(address deployer, address attacker) private {
+        vulnerableVault = new VulnerableVault();
+        secureVault = new SecureVault();
+        vulnerableAccessControl = new VulnerableAccessControl();
+        secureAccessControl = new SecureAccessControl();
         vulnerableTxOrigin = new VulnerableTxOrigin();
         secureTxOrigin = new SecureTxOrigin();
         // La démo Python fournit uniquement l'adresse publique de son signataire temporaire.
@@ -103,12 +119,20 @@ contract DeployEtherShield is LocalLab {
     }
 
     function _deployAttackers() private {
+        reentrancyAttacker = new ReentrancyAttacker(vulnerableVault);
+        secureReentrancyAttacker = new SecureReentrancyAttacker(secureVault);
         txOriginAttacker = new TxOriginAttacker(vulnerableTxOrigin);
         secureTxOriginAttacker = new SecureTxOriginAttacker(secureTxOrigin);
         dosAttacker = new DosAttacker();
     }
 
     function _printAddresses() private view {
+        console.log("VulnerableVault           ", address(vulnerableVault));
+        console.log("SecureVault               ", address(secureVault));
+        console.log("ReentrancyAttacker        ", address(reentrancyAttacker));
+        console.log("SecureReentrancyAttacker  ", address(secureReentrancyAttacker));
+        console.log("VulnerableAccessControl   ", address(vulnerableAccessControl));
+        console.log("SecureAccessControl       ", address(secureAccessControl));
         console.log("VulnerableTxOrigin        ", address(vulnerableTxOrigin));
         console.log("SecureTxOrigin            ", address(secureTxOrigin));
         console.log("TxOriginAttacker          ", address(txOriginAttacker));

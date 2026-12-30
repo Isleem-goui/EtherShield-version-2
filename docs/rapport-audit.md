@@ -22,7 +22,7 @@ Nous avons audité 8 paires de contrats « vulnérable / corrigé », qui couvre
 | [V-12](#v-12--quorum-contournable) | Quorum contournable | `VulnerableMultisig` | Élevée | Corrigée |
 | [V-13](#v-13--adresse-nulle-acceptée) | Adresse nulle acceptée | Trois contrats | Faible | Corrigée |
 
-Validation : 198 tests réussis sur 198, dont 15 tests de fuzzing et 3 invariants. Slither signale 42 constats, tous examinés un par un ([section 6](#6-analyse-slither)).
+Validation : 200 tests réussis sur 200, dont 15 tests de fuzzing et 3 invariants. Slither signale 42 constats, tous examinés un par un ([section 6](#6-analyse-slither)).
 
 ## 2. Périmètre et méthode
 
@@ -416,7 +416,7 @@ Slither trouve directement V-01, V-03, V-05, V-07, V-09 et V-13, soit 6 failles 
 
 | Mesure | Résultat |
 |---|---|
-| Tests | 198 réussis, 0 échec, 25 suites |
+| Tests | 200 réussis, 0 échec, 25 suites |
 | Fuzzing | 15 tests, 256 essais chacun |
 | Invariants | 3 propriétés, 128 campagnes de 100 appels, 0 appel refusé. Forge compte les deux propriétés de l'enchère comme un seul test |
 | Campagne longue (`FOUNDRY_PROFILE=intense`) | 5 000 essais par test de fuzzing, 128 000 appels par contrat d'invariants, 0 échec |

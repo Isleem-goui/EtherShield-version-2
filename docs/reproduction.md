@@ -52,7 +52,7 @@ forge test
 Résultat attendu, en moins d'une minute :
 
 ```text
-Ran 25 test suites in ...: 198 tests passed, 0 failed, 0 skipped (198 total tests)
+Ran 25 test suites in ...: 200 tests passed, 0 failed, 0 skipped (200 total tests)
 ```
 
 Les tests `Vulnerable*`, `Reentrancy` et `TxOrigin` **réussissent quand l'attaque fonctionne** : c'est la preuve « avant ». Les tests `Secure*` réussissent quand elle est bloquée : c'est la preuve « après ».

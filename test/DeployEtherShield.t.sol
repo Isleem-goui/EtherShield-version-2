@@ -25,7 +25,7 @@ contract DeployEtherShieldTest is Test {
 
     /// Après déploiement, le laboratoire est prêt : contrats financés, attaques reliées à leur cible.
     function testDeploysReadyToUseLab() public {
-        (address deployer,) = script.accounts();
+        (address deployer, address attacker) = script.accounts();
         vm.deal(deployer, 100 ether);
         script.run();
 
@@ -36,7 +36,9 @@ contract DeployEtherShieldTest is Test {
         assertEq(address(script.vulnerableMultisig()).balance, 5 ether);
         assertEq(address(script.secureMultisig()).balance, 5 ether);
 
+        assertEq(address(script.reentrancyAttacker().vault()), address(script.vulnerableVault()));
         assertEq(address(script.txOriginAttacker().target()), address(script.vulnerableTxOrigin()));
+        assertEq(script.reentrancyAttacker().owner(), attacker);
         assertEq(script.vulnerableTxOrigin().owner(), deployer);
     }
 }

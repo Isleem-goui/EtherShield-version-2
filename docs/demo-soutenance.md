@@ -88,7 +88,7 @@ Revenir au terminal 2 et appuyer sur Entrée :
 forge test
 ```
 
-À dire : « 198 tests. Avant correction, ils prouvent que l'attaque marche. Après, qu'elle est bloquée. »
+À dire : « 200 tests. Avant correction, ils prouvent que l'attaque marche. Après, qu'elle est bloquée. »
 
 ### S'il reste du temps
 

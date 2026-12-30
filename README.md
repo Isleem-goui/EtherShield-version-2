@@ -66,7 +66,7 @@ Un test « avant » réussit quand l'attaque fonctionne. Un test « après » r�
 
 | Mesure | Résultat |
 |---|---:|
-| Tests réussis | 198 sur 198 |
+| Tests réussis | 200 sur 200 |
 | Vulnérabilités démontrées et corrigées | 13 |
 | Tests de fuzzing (256 essais chacun) | 15 |
 | Invariants (12 800 appels aléatoires par contrat) | 3 |
